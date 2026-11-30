@@ -24,7 +24,7 @@ class OnlineDictionary : DictionarySource {
             when (val code = connection.responseCode) {
                 404 -> null
                 200 -> connection.inputStream.bufferedReader().use {
-                    extract(JSONArray(it.readText()), item)
+                    parseDefinition(JSONArray(it.readText()), item)
                 }
                 else -> throw IOException("Dictionary response $code")
             }
@@ -32,22 +32,22 @@ class OnlineDictionary : DictionarySource {
             connection.disconnect()
         }
     }
+}
 
-    private fun extract(entries: JSONArray, item: Item): WordNote? {
-        for (entryIndex in 0 until entries.length()) {
-            val entry = entries.getJSONObject(entryIndex)
-            val meanings = entry.optJSONArray("meanings") ?: continue
-            for (index in 0 until meanings.length()) {
-                val meaning = meanings.getJSONObject(index)
-                if (meaning.optString("partOfSpeech") != item.partOfSpeech) continue
-                val first = meaning.optJSONArray("definitions")?.optJSONObject(0) ?: continue
-                val definition = first.optString("definition").trim()
-                if (definition.isBlank()) continue
-                return WordNote(item.answer, definition,
-                    entry.optJSONArray("sourceUrls")?.optString(0).orEmpty(),
-                    entry.optJSONObject("license")?.optString("name").orEmpty())
-            }
+internal fun parseDefinition(entries: JSONArray, item: Item): WordNote? {
+    for (entryIndex in 0 until entries.length()) {
+        val entry = entries.getJSONObject(entryIndex)
+        val meanings = entry.optJSONArray("meanings") ?: continue
+        for (index in 0 until meanings.length()) {
+            val meaning = meanings.getJSONObject(index)
+            if (meaning.optString("partOfSpeech") != item.partOfSpeech) continue
+            val first = meaning.optJSONArray("definitions")?.optJSONObject(0) ?: continue
+            val definition = first.optString("definition").trim()
+            if (definition.isBlank()) continue
+            return WordNote(item.answer, definition,
+                entry.optJSONArray("sourceUrls")?.optString(0).orEmpty(),
+                entry.optJSONObject("license")?.optString("name").orEmpty())
         }
-        return null
     }
+    return null
 }

@@ -2,6 +2,7 @@ package edu.wordcontext.ui
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -16,7 +17,7 @@ import androidx.navigation.compose.*
 
 private enum class Tab(val route: String, val title: String, val icon: ImageVector) {
     HOME("home", "Home", Icons.Default.Home),
-    STATS("stats", "Statistics", Icons.Default.List),
+    STATS("stats", "Statistics", Icons.AutoMirrored.Filled.List),
     SETTINGS("settings", "Settings", Icons.Default.Settings)
 }
 

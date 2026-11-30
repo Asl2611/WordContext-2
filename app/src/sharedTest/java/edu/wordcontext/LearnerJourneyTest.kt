@@ -51,11 +51,29 @@ class LearnerJourneyTest {
         ui.onNodeWithText(item.answer).assertExists()
     }
 
+    @Test fun completedLessonShowsActualScoreAndAllThreeTopics() {
+        tap("Start practice")
+        repeat(5) { index ->
+            waitFor("B1 practice   ·   " + (index + 1) + " of 5")
+            waitFor("Choose the word")
+            val item = Bank.items.single { ui.onAllNodesWithText(it.sentence).fetchSemanticsNodes().isNotEmpty() }
+            tap(item.answer)
+            waitFor("Correct · " + item.answer)
+            tap(if (index == 4) "Finish lesson" else "Next question")
+        }
+        waitFor("You answered 5 of 5 correctly.")
+        tap("See my statistics")
+        waitFor("100% accuracy")
+        ui.onNodeWithText("5 correct out of 5 answers · 5 different words").assertExists()
+    }
+
     @Test fun preferencesApplyAndDeletionRequiresConfirmation() {
         ui.onNodeWithText("Settings").performClick()
         waitFor("B2")
         tap("B2")
-        ui.onNodeWithText("B2").assertIsSelected()
+        ui.waitUntil(15000) {
+            ui.onAllNodes(hasText("B2") and isSelected()).fetchSemanticsNodes().size == 1
+        }
         tap("Erase learning data")
         ui.onNodeWithText("Cancel").performClick()
         ui.onNodeWithText("Erase data").assertDoesNotExist()

@@ -72,8 +72,8 @@ private val night = darkColorScheme(
             val edge = if (left) 0.02f else 0.98f
             val curve = if (left) 0.25f else 0.75f
             return Path().apply {
-                moveTo(w * .5f, h * .25f); quadraticBezierTo(w * curve, -h * .08f, w * edge, h * .09f)
-                lineTo(w * edge, h * .82f); quadraticBezierTo(w * curve, h * .70f, w * .5f, h * .98f); close()
+                moveTo(w * .5f, h * .25f); quadraticTo(w * curve, -h * .08f, w * edge, h * .09f)
+                lineTo(w * edge, h * .82f); quadraticTo(w * curve, h * .70f, w * .5f, h * .98f); close()
             }
         }
         drawPath(leaf(true), Color(0xFFF5DBAE))

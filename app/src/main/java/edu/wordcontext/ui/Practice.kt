@@ -32,7 +32,7 @@ import edu.wordcontext.model.Item
         Page {
             Text("${lesson.label}   ·   ${lesson.position + 1} of ${lesson.ids().size}", style = MaterialTheme.typography.labelLarge)
             LinearProgressIndicator(progress = { (lesson.position + 1f) / lesson.ids().size }, modifier = Modifier.fillMaxWidth())
-            Title("Choose the word")
+            Title(if (lesson.choice == null) "Choose the word" else "Answer feedback")
             Panel {
                 Text(item.topic, style = MaterialTheme.typography.labelLarge)
                 Text(item.sentence, fontFamily = FontFamily.Serif, style = MaterialTheme.typography.headlineSmall)
